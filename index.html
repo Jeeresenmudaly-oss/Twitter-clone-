@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X / Home</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="images.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+</head>
+<body class="light-mode">
+
+  <!-- ==================== LOGIN PAGE ==================== -->
+  <div id="login-page" class="login-overlay">
+
+    <!-- Animated background blobs -->
+    <div class="login-bg-art">
+      <div class="login-blob b1"></div>
+      <div class="login-blob b2"></div>
+      <div class="login-blob b3"></div>
+    </div>
+
+    <!-- Login card -->
+    <div class="login-container">
+
+      <!-- X logo rendered via CSS background-image on images.css -->
+      <div class="login-logo icon-x-logo"></div>
+
+      <h1>Happening now</h1>
+      <p class="login-sub">Join today.</p>
+
+      <div class="login-form-area">
+
+        <!-- Google sign-in button; Google logo icon applied via images.css -->
+        <button class="btn-google-login" onclick="loginWithGoogle()">
+          <span class="icon-google-logo"></span>
+          Sign up with Google
+        </button>
+
+        <div class="login-divider"><span>or</span></div>
+
+        <input type="text" id="login-user" class="login-input" placeholder="Username" />
+        <input type="password" id="login-pass" class="login-input" placeholder="Password" />
+        <div id="login-error" class="login-error"></div>
+
+        <button class="btn-create-account" onclick="handleLogin()">Sign in</button>
+        <p class="login-hint">Demo: any username + password "twitter"</p>
+
+        <div class="login-divider"><span>New to X?</span></div>
+        <button class="btn-signin" onclick="quickSignup()">Create account</button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP ==================== -->
+  <div id="main-app" class="app-wrapper hidden">
+
+    <!-- ===== LEFT SIDEBAR ===== -->
+    <aside class="sidebar-left" id="sidebar">
+
+      <!-- X logo; icon applied via images.css -->
+      <div class="sidebar-logo icon-x-logo-sidebar"></div>
+
+      <!-- Main navigation -->
+      <nav class="sidebar-nav">
+
+        <a href="#" class="nav-item active" data-page="home">
+          <span class="nav-icon icon-home"></span>
+          <span class="nav-label">Home</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="explore">
+          <span class="nav-icon icon-explore"></span>
+          <span class="nav-label">Explore</span>
+        </a>
+
+        <a href="#" class="nav-item">
+          <span class="nav-icon icon-notifications"></span>
+          <span class="nav-label">Notifications</span>
+          <span class="badge">3</span>
+        </a>
+
+        <a href="#" class="nav-item">
+          <span class="nav-icon icon-messages"></span>
+          <span class="nav-label">Messages</span>
+        </a>
+
+        <a href="#" class="nav-item">
+          <span class="nav-icon icon-bookmarks"></span>
+          <span class="nav-label">Bookmarks</span>
+        </a>
+
+        <a href="#" class="nav-item">
+          <span class="nav-icon icon-communities"></span>
+          <span class="nav-label">Communities</span>
+        </a>
+
+        <a href="#" class="nav-item premium">
+          <span class="nav-icon icon-x-logo-nav"></span>
+          <span class="nav-label">Premium</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="profile">
+          <span class="nav-icon icon-profile-nav"></span>
+          <span class="nav-label">Profile</span>
+        </a>
+
+        <a href="#" class="nav-item">
+          <span class="nav-icon icon-more-dots"></span>
+          <span class="nav-label">More</span>
+        </a>
+
+      </nav>
+
+      <!-- Post button -->
+      <button class="btn-tweet-big" onclick="openTweetModal()">
+        <span class="tweet-icon-mobile icon-post-mobile"></span>
+        <span class="tweet-label">Post</span>
+      </button>
+
+      <!-- Current user profile strip at the bottom of sidebar -->
+      <div class="sidebar-profile" onclick="toggleProfileMenu()">
+        <img alt="Your avatar" class="avatar-sm" id="sidebar-avatar" />
+        <div class="profile-info">
+          <span class="profile-name" id="sidebar-name">Loading...</span>
+          <span class="profile-handle" id="sidebar-handle">@loading</span>
+        </div>
+        <span class="icon-more-dots sidebar-more"></span>
+      </div>
+
+    </aside>
+
+    <!-- ===== MAIN CONTENT AREA ===== -->
+    <main class="main-content">
+
+      <!-- HOME FEED PAGE -->
+      <div id="page-home" class="page active">
+
+        <!-- Feed header with tab switcher and dark-mode toggle -->
+        <div class="feed-header">
+          <div class="feed-tabs">
+            <button class="feed-tab active" onclick="switchTab(this, 'for-you')">For you</button>
+            <button class="feed-tab" onclick="switchTab(this, 'following')">Following</button>
+          </div>
+
+          <!-- DARK MODE TOGGLE — MANUAL FEATURE (coded without Cursor) -->
+          <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Toggle dark mode" id="dark-toggle">
+            <div class="toggle-track">
+              <span class="toggle-sun"></span>
+              <span class="toggle-moon"></span>
+              <div class="toggle-thumb"></div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Tweet compose box -->
+        <div class="tweet-compose" id="tweet-compose">
+          <img alt="Your avatar" class="avatar" id="compose-avatar" />
+          <div class="compose-right">
+
+            <!-- Audience selector -->
+            <div class="compose-audience">
+              <button class="audience-btn">
+                Everyone
+                <span class="icon-chevron-down"></span>
+              </button>
+            </div>
+
+            <textarea
+              class="compose-input"
+              id="compose-input"
+              placeholder="What is happening?!"
+              maxlength="280"
+              oninput="updateCharCount(this)"
+            ></textarea>
+
+            <!-- Compose toolbar: media buttons + character counter + post button -->
+            <div class="compose-toolbar">
+              <div class="compose-actions">
+                <!-- Each icon class is defined in images.css -->
+                <button class="compose-action-btn icon-btn-image" title="Add image" onclick="triggerImageUpload()"></button>
+                <button class="compose-action-btn icon-btn-gif" title="Add GIF"></button>
+                <button class="compose-action-btn icon-btn-poll" title="Add poll"></button>
+                <button class="compose-action-btn icon-btn-emoji" title="Add emoji"></button>
+                <button class="compose-action-btn icon-btn-location" title="Add location"></button>
+              </div>
+              <div class="compose-right-actions">
+                <span class="char-count" id="char-count">280</span>
+                <!-- SVG ring kept here as it is a functional UI element, not decorative image -->
+                <div class="char-ring">
+                  <svg class="char-ring-svg" viewBox="0 0 36 36">
+                    <circle class="char-ring-bg" cx="18" cy="18" r="14" />
+                    <circle class="char-ring-fill" id="char-ring-fill" cx="18" cy="18" r="14" />
+                  </svg>
+                </div>
+                <button class="btn-post" onclick="postTweet()" id="post-btn" disabled>Post</button>
+              </div>
+            </div>
+
+            <!-- Hidden file input triggered by image button -->
+            <input type="file" id="image-upload" accept="image/*" class="file-input-hidden" onchange="handleImageUpload(event)" />
+
+            <!-- Image preview shown after a user selects a file -->
+            <div id="image-preview-wrap" class="image-preview-wrap hidden">
+              <img id="image-preview" alt="Your selected image preview" />
+              <button class="remove-image" onclick="removeImage()">&#x2715;</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tweet feed — cards injected by app.js -->
+        <div class="tweet-feed" id="tweet-feed"></div>
+
+      </div>
+
+      <!-- EXPLORE PAGE -->
+      <div id="page-explore" class="page hidden">
+
+        <div class="feed-header">
+          <h2>Explore</h2>
+        </div>
+
+        <!-- Search bar -->
+        <div class="explore-search-wrap">
+          <div class="explore-search">
+            <span class="icon-search-sm"></span>
+            <input type="text" placeholder="Search" id="explore-search" oninput="searchTweets(this.value)" />
+          </div>
+        </div>
+
+        <!-- Category filter tabs -->
+        <div class="explore-tabs">
+          <button class="explore-tab active" onclick="setExploreTab(this,'trending')">Trending</button>
+          <button class="explore-tab" onclick="setExploreTab(this,'news')">News</button>
+          <button class="explore-tab" onclick="setExploreTab(this,'sports')">Sports</button>
+          <button class="explore-tab" onclick="setExploreTab(this,'entertainment')">Entertainment</button>
+        </div>
+
+        <!-- Explore results injected by app.js -->
+        <div id="explore-content"></div>
+
+      </div>
+
+      <!-- PROFILE PAGE -->
+      <div id="page-profile" class="page hidden">
+
+        <!-- Cover banner; gradient defined in styles.css -->
+        <div class="profile-cover" id="profile-cover">
+          <!-- Back arrow icon applied via images.css -->
+          <button class="back-btn icon-back-arrow" onclick="showPage('home')"></button>
+        </div>
+
+        <div class="profile-info-section">
+
+          <div class="profile-avatar-wrap">
+            <img alt="Profile avatar" class="profile-avatar" id="profile-avatar-big" />
+          </div>
+
+          <button class="btn-edit-profile">Edit profile</button>
+
+          <div class="profile-details">
+            <h2 id="profile-display-name">Name</h2>
+            <p class="profile-at-handle" id="profile-at-handle">@handle</p>
+            <p class="profile-bio">Building the future one tweet at a time &#x1F680; | Developer | Coffee addict &#x2615;</p>
+            <div class="profile-meta">
+              <span>&#x1F4CD; South Africa</span>
+              <span>&#x1F517; example.com</span>
+              <span>&#x1F4C5; Joined March 2024</span>
+            </div>
+            <div class="profile-follows">
+              <span><strong>142</strong> Following</span>
+              <span><strong>1,024</strong> Followers</span>
+            </div>
+          </div>
+
+          <!-- Profile sub-tabs -->
+          <div class="profile-tabs">
+            <button class="profile-tab active">Posts</button>
+            <button class="profile-tab">Replies</button>
+            <button class="profile-tab">Media</button>
+            <button class="profile-tab">Likes</button>
+          </div>
+
+        </div>
+
+        <!-- Profile tweet feed injected by app.js -->
+        <div class="tweet-feed" id="profile-feed"></div>
+
+      </div>
+
+    </main>
+
+    <!-- ===== RIGHT SIDEBAR ===== -->
+    <aside class="sidebar-right">
+
+      <!-- Search bar (clicking navigates to Explore page) -->
+      <div class="search-box" onclick="showPage('explore')">
+        <span class="icon-search-sm"></span>
+        <input type="text" placeholder="Search" readonly />
+      </div>
+
+      <!-- Premium upsell card -->
+      <div class="sidebar-card">
+        <h3>Subscribe to Premium</h3>
+        <p>Subscribe to unlock new features and if eligible, receive a share of revenue.</p>
+        <button class="btn-subscribe">Subscribe</button>
+      </div>
+
+      <!-- Trending topics (populated by app.js) -->
+      <div class="sidebar-card" id="trending-card">
+        <h3>Trends for you</h3>
+        <div id="trending-list"></div>
+        <a href="#" class="show-more" onclick="showPage('explore');return false;">Show more</a>
+      </div>
+
+      <!-- Who to follow (populated by app.js) -->
+      <div class="sidebar-card">
+        <h3>Who to follow</h3>
+        <div id="who-to-follow"></div>
+        <a href="#" class="show-more">Show more</a>
+      </div>
+
+      <!-- Footer links -->
+      <div class="sidebar-footer">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Ads info</a>
+        <a href="#">More &middot;&middot;&middot;</a>
+        <p>&copy; 2026 X Corp.</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- ==================== TWEET MODAL (Cursor-aided feature) ==================== -->
+  <div id="tweet-modal" class="modal-overlay hidden" onclick="closeTweetModal(event)">
+    <div class="modal-box" id="modal-box">
+
+      <button class="modal-close" onclick="closeTweetModal()">&#x2715;</button>
+
+      <div class="modal-compose">
+        <img alt="Your avatar" class="avatar" id="modal-avatar" />
+        <div class="compose-right">
+
+          <textarea
+            class="compose-input"
+            id="modal-input"
+            placeholder="What is happening?!"
+            maxlength="280"
+            oninput="updateModalCharCount(this)"
+          ></textarea>
+
+          <div class="compose-toolbar">
+            <div class="compose-actions">
+              <!-- Icon classes defined in images.css -->
+              <button class="compose-action-btn icon-btn-image" title="Add image" onclick="triggerModalImageUpload()"></button>
+              <button class="compose-action-btn icon-btn-gif" title="Add GIF"></button>
+              <button class="compose-action-btn icon-btn-emoji" title="Add emoji"></button>
+            </div>
+            <div class="compose-right-actions">
+              <span class="char-count" id="modal-char-count">280</span>
+              <button class="btn-post" onclick="postFromModal()" id="modal-post-btn" disabled>Post</button>
+            </div>
+          </div>
+
+          <!-- Hidden file input for modal -->
+          <input type="file" id="modal-image-upload" accept="image/*" class="file-input-hidden" onchange="handleModalImageUpload(event)" />
+
+          <!-- Modal image preview -->
+          <div id="modal-image-preview-wrap" class="image-preview-wrap hidden">
+            <img id="modal-image-preview" alt="Your selected image preview" />
+            <button class="remove-image" onclick="removeModalImage()">&#x2715;</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="mobile-nav">
+
+    <button class="mobile-nav-btn active" onclick="showPage('home')">
+      <span class="icon-home"></span>
+    </button>
+
+    <button class="mobile-nav-btn" onclick="showPage('explore')">
+      <span class="icon-explore"></span>
+    </button>
+
+    <!-- Central floating post button -->
+    <button class="mobile-nav-btn" onclick="openTweetModal()">
+      <div class="mobile-post-btn">
+        <span class="icon-post-mobile"></span>
+      </div>
+    </button>
+
+    <button class="mobile-nav-btn">
+      <span class="icon-notifications"></span>
+    </button>
+
+    <button class="mobile-nav-btn" onclick="showPage('profile')">
+      <img alt="Your avatar" class="avatar-xs" id="mobile-avatar" />
+    </button>
+
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
